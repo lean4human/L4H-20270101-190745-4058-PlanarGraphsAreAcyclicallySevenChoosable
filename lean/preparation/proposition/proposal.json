@@ -1,0 +1,91 @@
+{
+  "clauses": [
+    {
+      "excerpt": "planar graph",
+      "id": "plane",
+      "lean_fragment": "plane46940 G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "7-choosable",
+      "id": "bound",
+      "lean_fragment": "lists46940 G 7",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "acyclically",
+      "id": "acyclic",
+      "lean_fragment": "(G.induce {v | c v = i ∨ c v = j}).IsAcyclic",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f66c6d3f721975559f43793cfcf526fa24260863",
+  "reading": {
+    "en": {
+      "contribution": "This proves the desired conclusion with two additional choices per vertex.",
+      "credit": "The Garden credits Borodin, Fon-Der Flaass, Kostochka, Raspaud and Sopena. Postle, Smith-Roberge and Vicenzo restate their theorem on page three.",
+      "motivation": "Both list membership and the cycle condition must hold in a single coloring.",
+      "statement": "For every finite simple planar graph and every assignment of seven distinct available colors per vertex, there is a proper vertex coloring from the lists in which each cycle uses at least three colors.",
+      "title": "Acyclic list coloring of planar graphs from lists of size seven"
+    },
+    "zh": {
+      "contribution": "每个顶点多给两种选择就能达到猜想要求的着色效果。",
+      "credit": "题园将这个定理归于 Borodin、Fon-Der Flaass、Kostochka、Raspaud 和 Sopena。Postle、Smith-Roberge 和 Vicenzo 在第三页重述了这一定理。",
+      "motivation": "同一个着色要同时满足列表限制和圈的条件。",
+      "statement": "对任意有限简单平面图，给每个顶点任意指定七种不同的可选颜色，总能从各自的列表中各选一种，使相邻顶点颜色不同且每个圈都用到至少三种颜色。",
+      "title": "平面图的无圈七列表着色定理"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-190745-4058-PlanarGraphsAreAcyclicallySevenChoosable",
+  "review_scope": {
+    "boundary_cases": "The empty graph has the empty coloring. Isolated vertices may take any allowed color. Forests have no cycle condition to check.",
+    "correspondence": {
+      "conclusion": "This proves the desired conclusion with two additional choices per vertex.",
+      "correspondence": "Arcs are indexed by ordered pairs. Either direction gives a drawing of each undirected edge, and the intersection condition applies to distinct undirected edges. Only finitely many colors occur in lists on a finite graph, so natural numbers suffice as labels. Exact list size gives the same condition as a lower bound on size by restricting larger lists. A cycle using at most two colors lies in one of the induced subgraphs, and every cycle of such a subgraph uses at most two colors.",
+      "definitions": "Graphs are finite, undirected and simple. A planar drawing has distinct vertex points and simple edge arcs whose interiors meet no vertex or other edge. Adjacent vertices must receive different colors. Lists are sets of distinct colors. Different vertices may have different lists. Acyclic means that every pair of colors induces a forest.",
+      "hypotheses": "All finite simple planar graphs, including disconnected graphs.",
+      "reviewer": "site-review-hHwT8Nh83QnoDtyBSucSD3TkDY478dkMpMOE44iQi_Q",
+      "scope": "The empty graph has the empty coloring. Isolated vertices may take any allowed color. Forests have no cycle condition to check.",
+      "source_statement": "For every finite simple planar graph and every assignment of seven distinct available colors per vertex, there is a proper vertex coloring from the lists in which each cycle uses at least three colors."
+    },
+    "dependencies": "SimpleGraph, finite vertex types, continuous injective arcs in the real plane, and natural number color labels. The induced two-color subgraphs use SimpleGraph.IsAcyclic.",
+    "domains": "All finite simple planar graphs, including disconnected graphs.",
+    "nonvacuity": "A single edge admits a drawing by a line segment. Its two vertices can receive distinct colors even if their lists coincide.",
+    "preparer": "site-publication-f66c6d3f721975559f43793cfcf526fa24260863",
+    "reviewer": "site-review-hHwT8Nh83QnoDtyBSucSD3TkDY478dkMpMOE44iQi_Q",
+    "source_sha256": "d1dbaff8a86eb3cb968c6992ecc0ac81c942e9968f3c7674f2c1411ff583cea6",
+    "target_digest": "2c20ad89fc994bdad35b1cf6195c21b347ef25c5122b539d2226701e2e1db136"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "O. V. Borodin",
+      "D. G. Fon-Der Flaass",
+      "A. V. Kostochka",
+      "A. Raspaud",
+      "E. Sopena"
+    ],
+    "locator": "Open Problem Garden 46940, second discussion paragraph, the seven-list bound",
+    "path": "README.md",
+    "prior_credit": "The Garden credits Borodin, Fon-Der Flaass, Kostochka, Raspaud and Sopena. Postle, Smith-Roberge and Vicenzo restate their theorem on page three.",
+    "revision": "f66c6d3f721975559f43793cfcf526fa24260863",
+    "sha256": "d1dbaff8a86eb3cb968c6992ecc0ac81c942e9968f3c7674f2c1411ff583cea6"
+  },
+  "source_digest": "d1dbaff8a86eb3cb968c6992ecc0ac81c942e9968f3c7674f2c1411ff583cea6",
+  "sources": {
+    "README.md": {
+      "sha256": "d1dbaff8a86eb3cb968c6992ecc0ac81c942e9968f3c7674f2c1411ff583cea6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\ndef plane46940 {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ (p : V → ℝ × ℝ) (a : V → V → ℝ → ℝ × ℝ), Function.Injective p ∧\n    (∀ u v, G.Adj u v →\n      ContinuousOn (a u v) (Set.Icc 0 1) ∧ Set.InjOn (a u v) (Set.Icc 0 1) ∧\n      a u v 0 = p u ∧ a u v 1 = p v ∧\n      ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ w, a u v t ≠ p w) ∧\n    ∀ u v x y, G.Adj u v → G.Adj x y →\n      ∀ s ∈ Set.Ioo (0 : ℝ) 1, ∀ t ∈ Set.Ioo (0 : ℝ) 1,\n      a u v s = a x y t → (u = x ∧ v = y) ∨ (u = y ∧ v = x)\n\ndef proper46940 {V : Type} (G : SimpleGraph V) (c : V → ℕ) : Prop :=\n  ∀ u v, G.Adj u v → c u ≠ c v\n\ndef acyclic46940 {V : Type} (G : SimpleGraph V) (c : V → ℕ) : Prop :=\n  proper46940 G c ∧ ∀ i j : ℕ, (G.induce {v | c v = i ∨ c v = j}).IsAcyclic\n\ndef lists46940 {V : Type} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∀ L : V → Finset ℕ, (∀ v, (L v).card = k) →\n    ∃ c : V → ℕ, (∀ v, c v ∈ L v) ∧ acyclic46940 G c\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V), plane46940 G → lists46940 G 7\n",
+    "state": "preparing",
+    "target_digest": "2c20ad89fc994bdad35b1cf6195c21b347ef25c5122b539d2226701e2e1db136"
+  },
+  "target_id": "proposition"
+}

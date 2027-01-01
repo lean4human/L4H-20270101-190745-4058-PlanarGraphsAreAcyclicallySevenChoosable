@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Shared endpoints remain allowed because the disjointness conditions are tested on open interiors.",
+      "clause": "plane",
+      "conclusion": "This drawing gives a plane embedding whose edges meet only at shared endpoints.",
+      "definitions": "Distinct vertex positions and continuous injective arcs specify a planar drawing with the displayed endpoints.",
+      "dependencies": "Each undirected edge can use either of its supplied oriented arcs when checking the drawing.",
+      "hypotheses": "Each edge interior misses all vertices and distinct unordered edges have disjoint interiors.",
+      "nonvacuity": "A four-cycle admits the drawing by four straight edges of a square.",
+      "quantifiers": "This target quantifies over every finite simple planar graph.",
+      "scope_and_credit": "All four theorem types and the conjecture are about planar graphs in the fixed article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "List sizes are exact, and larger lists may be reduced independently to subsets of the required size.",
+      "clause": "bound",
+      "conclusion": "The witness chooses a member of the local list at every original vertex.",
+      "definitions": "Finite sets of natural numbers represent lists of exactly 7 distinct colors.",
+      "dependencies": "Relabeling the finite union of available colors by natural numbers preserves equality and coloring constraints.",
+      "hypotheses": "All list sizes are checked separately at their corresponding vertices.",
+      "nonvacuity": "A vertex with no neighbors can be assigned any color appearing in its nonempty list.",
+      "quantifiers": "Every list assignment of the stated size is quantified before choosing a coloring.",
+      "scope_and_credit": "The local-list bound is the one stated for the seven-list theorem in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The alternating two-coloring of a four-cycle fails, while a proper three-coloring of it passes.",
+      "clause": "acyclic",
+      "conclusion": "A cycle using only two colors violates the induced-subgraph condition, and every such violation is a cycle of the original graph.",
+      "definitions": "The induced subgraph on the union of the two color classes must contain no cycle.",
+      "dependencies": "Using an induced subgraph retains all edges of a potentially two-colored cycle.",
+      "hypotheses": "The separate properness requirement forbids adjacent vertices from sharing their color.",
+      "nonvacuity": "A proper three-color assignment around a planar square shows the condition is realizable.",
+      "quantifiers": "For each chosen coloring the condition is tested on every pair of natural number colors.",
+      "scope_and_credit": "The acyclic convention matches the later explanation on page three and the fixed article’s terminology.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82c20758266ecbc47a8fe743c4815f23dffbfe65eee029be3deaa46a16ad6591",
+  "repository": "lean4human/L4H-20270101-190745-4058-PlanarGraphsAreAcyclicallySevenChoosable",
+  "reviewer_operation": "site-review-hHwT8Nh83QnoDtyBSucSD3TkDY478dkMpMOE44iQi_Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second discussion paragraph credits the seven-list bound. Theorem 1.1 of the later paper restates the exact result with acyclic list coloring. The clause audit retains the planar domain, the relevant quantifier order, the coloring restrictions and the original palette or list bound.",
+  "source_digest": "d1dbaff8a86eb3cb968c6992ecc0ac81c942e9968f3c7674f2c1411ff583cea6",
+  "target_id": "proposition"
+}
