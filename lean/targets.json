@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "2c20ad89fc994bdad35b1cf6195c21b347ef25c5122b539d2226701e2e1db136",
-      "source": {
-        "revision": "f66c6d3f721975559f43793cfcf526fa24260863",
-        "path": "README.md",
-        "sha256": "d1dbaff8a86eb3cb968c6992ecc0ac81c942e9968f3c7674f2c1411ff583cea6",
-        "authors": [
-          "O. V. Borodin",
-          "D. G. Fon-Der Flaass",
-          "A. V. Kostochka",
-          "A. Raspaud",
-          "E. Sopena"
-        ],
-        "locator": "Open Problem Garden 46940, second discussion paragraph, the seven-list bound",
-        "prior_credit": "The Garden credits Borodin, Fon-Der Flaass, Kostochka, Raspaud and Sopena. Postle, Smith-Roberge and Vicenzo restate their theorem on page three."
-      },
       "reading": {
         "en": {
           "statement": "For every finite simple planar graph and every assignment of seven distinct available colors per vertex, there is a proper vertex coloring from the lists in which each cycle uses at least three colors.",
@@ -39,7 +23,47 @@
           "title": "平面图的无圈七列表着色定理",
           "value": "每个顶点多给两种选择就能达到猜想要求的着色效果。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty graph has the empty coloring. Isolated vertices may take any allowed color. Forests have no cycle condition to check.",
+        "correspondence": {
+          "conclusion": "This proves the desired conclusion with two additional choices per vertex.",
+          "correspondence": "Arcs are indexed by ordered pairs. Either direction gives a drawing of each undirected edge, and the intersection condition applies to distinct undirected edges. Only finitely many colors occur in lists on a finite graph, so natural numbers suffice as labels. Exact list size gives the same condition as a lower bound on size by restricting larger lists. A cycle using at most two colors lies in one of the induced subgraphs, and every cycle of such a subgraph uses at most two colors.",
+          "definitions": "Graphs are finite, undirected and simple. A planar drawing has distinct vertex points and simple edge arcs whose interiors meet no vertex or other edge. Adjacent vertices must receive different colors. Lists are sets of distinct colors. Different vertices may have different lists. Acyclic means that every pair of colors induces a forest.",
+          "hypotheses": "All finite simple planar graphs, including disconnected graphs.",
+          "reviewer": "site-review-hHwT8Nh83QnoDtyBSucSD3TkDY478dkMpMOE44iQi_Q",
+          "scope": "The empty graph has the empty coloring. Isolated vertices may take any allowed color. Forests have no cycle condition to check.",
+          "source_statement": "For every finite simple planar graph and every assignment of seven distinct available colors per vertex, there is a proper vertex coloring from the lists in which each cycle uses at least three colors."
+        },
+        "dependencies": "SimpleGraph, finite vertex types, continuous injective arcs in the real plane, and natural number color labels. The induced two-color subgraphs use SimpleGraph.IsAcyclic.",
+        "domains": "All finite simple planar graphs, including disconnected graphs.",
+        "evidence": {
+          "audit_sha256": "96aab0af718e47caa48e688691608fccc586f6d8b32eb5c62197063e1b133433",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82c20758266ecbc47a8fe743c4815f23dffbfe65eee029be3deaa46a16ad6591"
+        },
+        "nonvacuity": "A single edge admits a drawing by a line segment. Its two vertices can receive distinct colors even if their lists coincide.",
+        "preparer": "site-publication-f66c6d3f721975559f43793cfcf526fa24260863",
+        "reviewer": "site-review-hHwT8Nh83QnoDtyBSucSD3TkDY478dkMpMOE44iQi_Q",
+        "source_sha256": "d1dbaff8a86eb3cb968c6992ecc0ac81c942e9968f3c7674f2c1411ff583cea6",
+        "target_digest": "2c20ad89fc994bdad35b1cf6195c21b347ef25c5122b539d2226701e2e1db136"
+      },
+      "source": {
+        "authors": [
+          "O. V. Borodin",
+          "D. G. Fon-Der Flaass",
+          "A. V. Kostochka",
+          "A. Raspaud",
+          "E. Sopena"
+        ],
+        "locator": "Open Problem Garden 46940, second discussion paragraph, the seven-list bound",
+        "path": "README.md",
+        "prior_credit": "The Garden credits Borodin, Fon-Der Flaass, Kostochka, Raspaud and Sopena. Postle, Smith-Roberge and Vicenzo restate their theorem on page three.",
+        "revision": "f66c6d3f721975559f43793cfcf526fa24260863",
+        "sha256": "d1dbaff8a86eb3cb968c6992ecc0ac81c942e9968f3c7674f2c1411ff583cea6"
+      },
+      "state": "ready",
+      "target_digest": "2c20ad89fc994bdad35b1cf6195c21b347ef25c5122b539d2226701e2e1db136"
     }
   }
 }
