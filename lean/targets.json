@@ -9,5 +9,37 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-190745-4058-PlanarGraphsAreAcyclicallySevenChoosable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "2c20ad89fc994bdad35b1cf6195c21b347ef25c5122b539d2226701e2e1db136",
+      "source": {
+        "revision": "f66c6d3f721975559f43793cfcf526fa24260863",
+        "path": "README.md",
+        "sha256": "d1dbaff8a86eb3cb968c6992ecc0ac81c942e9968f3c7674f2c1411ff583cea6",
+        "authors": [
+          "O. V. Borodin",
+          "D. G. Fon-Der Flaass",
+          "A. V. Kostochka",
+          "A. Raspaud",
+          "E. Sopena"
+        ],
+        "locator": "Open Problem Garden 46940, second discussion paragraph, the seven-list bound",
+        "prior_credit": "The Garden credits Borodin, Fon-Der Flaass, Kostochka, Raspaud and Sopena. Postle, Smith-Roberge and Vicenzo restate their theorem on page three."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every finite simple planar graph and every assignment of seven distinct available colors per vertex, there is a proper vertex coloring from the lists in which each cycle uses at least three colors.",
+          "title": "Acyclic list coloring of planar graphs from lists of size seven",
+          "value": "This proves the desired conclusion with two additional choices per vertex."
+        },
+        "zh": {
+          "statement": "对任意有限简单平面图，给每个顶点任意指定七种不同的可选颜色，总能从各自的列表中各选一种，使相邻顶点颜色不同且每个圈都用到至少三种颜色。",
+          "title": "平面图的无圈七列表着色定理",
+          "value": "每个顶点多给两种选择就能达到猜想要求的着色效果。"
+        }
+      }
+    }
+  }
 }
