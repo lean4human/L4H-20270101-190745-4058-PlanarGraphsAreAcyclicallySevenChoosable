@@ -44,7 +44,7 @@ portable_guides: false
 project_guide: ''
 publisher_workflow: Release
 release_plan: {}
-repository: "the-omega-institute/lean4human-prover-template"
+repository: "lean4human/L4H-20270101-190745-4058-PlanarGraphsAreAcyclicallySevenChoosable"
 required_check: Check
 roadmap_actions_lock: false
 rust_contracts: false
